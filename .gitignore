@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pkl
+*.egg-info/
+venv/
+.env
+.venv/
+logs/audit.jsonl
+*.DS_Store
+
+# Don't commit real API keys!
+.env
+secrets.yaml

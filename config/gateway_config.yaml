@@ -1,0 +1,48 @@
+# ============================================================
+# LLM Security Gateway Configuration
+# CSC 262 Lab Final
+# ============================================================
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+
+thresholds:
+  # Risk score thresholds (0.0 - 1.0)
+  block_threshold: 0.65      # Final risk >= this → BLOCK
+  mask_threshold: 0.25       # Final risk >= this → MASK (if not blocked)
+  rule_weight: 0.4           # Weight for rule-based score in hybrid
+  semantic_weight: 0.6       # Weight for semantic score in hybrid
+  pii_risk_weight: 0.15      # Added to final_risk when PII found
+  secret_risk_weight: 0.20   # Added to final_risk for secrets/API keys
+
+  # Minimum semantic score to fire semantic detector
+  semantic_min_score: 0.35
+
+  # Confidence threshold for Presidio entities
+  presidio_confidence: 0.5
+
+detectors:
+  # Which detectors to enable
+  rule_based: true
+  semantic: true             # TF-IDF + Logistic Regression
+  language_detection: true
+
+  # Languages to detect/support
+  supported_languages:
+    - en
+    - ur
+    - ko
+    - ar
+    - hi
+
+logging:
+  audit_log_path: "logs/audit.jsonl"
+  level: "INFO"
+  log_latency: true
+
+evaluation:
+  dataset_path: "data/final_eval.csv"
+  results_path: "results/evaluation_results.csv"
+  metrics_path: "results/metrics_summary.json"
