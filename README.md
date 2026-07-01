@@ -2,10 +2,6 @@
 
 A **robust, multilingual, hybrid** security gateway for LLM applications.
 
-> **GitHub:** *(add your link here)*  
-> **Demo Video:** *(add your link here)*
-
----
 
 ## What This Does
 
