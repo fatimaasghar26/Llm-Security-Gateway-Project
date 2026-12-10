@@ -16,7 +16,7 @@ import sys
 import yaml
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, List
 
 # --- path setup so 'app' sub-packages resolve from either cwd or project root ---
@@ -73,8 +73,11 @@ app.add_middleware(
 # Request / Response Models
 # ---------------------------------------------------------------------------
 
+MAX_TEXT_CHARS = 20_000  # very long inputs crash the spaCy pipeline
+
+
 class AnalyzeRequest(BaseModel):
-    text: str
+    text: str = Field(..., max_length=MAX_TEXT_CHARS)
     input_id: Optional[str] = None
 
 class HealthResponse(BaseModel):
@@ -190,6 +193,9 @@ def batch_analyze(requests: List[AnalyzeRequest]):
     """
     if len(requests) > 50:
         raise HTTPException(status_code=400, detail="Batch size cannot exceed 50.")
+
+    if any(not req.text.strip() for req in requests):
+        raise HTTPException(status_code=400, detail="Input text cannot be empty.")
 
     results = []
     for req in requests:

@@ -21,9 +21,9 @@ def _ensure_log_dir():
 
 def write_audit_log(record: Dict[str, Any]):
     """Append a single audit entry as a JSON line."""
-    _ensure_log_dir()
     record["timestamp"] = datetime.now(timezone.utc).isoformat()
     try:
+        _ensure_log_dir()
         with open(_AUDIT_LOG_PATH, "a", encoding="utf-8") as f:
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
     except Exception as e:
